@@ -1,0 +1,5 @@
+prefect>=2.14
+pandas>=2.0
+sqlalchemy>=2.0
+psycopg2-binary
+lxml

@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  pipeline:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: >
+      sh -c "pip install -r requirements.txt -q && python orchestrator.py"
+    environment:
+      - PREFECT_API_URL=http://prefect-server:4200/api
+    depends_on:
+      - prefect-server
+
+  prefect-server:
+    image: prefecthq/prefect:2.14-python3.11
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
